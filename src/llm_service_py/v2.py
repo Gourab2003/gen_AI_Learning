@@ -7,7 +7,7 @@ client = genai.Client(
 )
 
 SYSTEM = """You extract contact details from email signatures.
-Return only these four line: name, company, role, email.
+Return only these four line: name, company, role, email with lebels.
 If any details is missing, write null. Never guess."""
 
 def extract(signature: str)-> str:
