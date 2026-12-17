@@ -4,7 +4,7 @@ from google import genai
 from google.genai import types
 
 client = genai.Client(
-    vertexai=True, project=os.environ["PROJECT_ID"], location="globals"
+    vertexai=True, project=os.environ["PROJECT_ID"], location="global"
 )
 
 SYSTEM = """# Identity
@@ -22,8 +22,8 @@ SYSTEM = """# Identity
 #Output_format
 Return exactly this 4 line 
 name : <valule>
-comapny : <value>
-position : <value>
+company : <value>
+role : <value>
 email: <value>
 
 """
@@ -32,7 +32,7 @@ def clean(text: str) -> str:
     return re.sub(r"</?\s*signature\s*>", "", text, flags=re.IGNORECASE)
 
 
-def extractor(signature: str) -> str:
+def extract(signature: str) -> str:
      r = client.models.generate_content(
          model="gemini-3.5-flash-lite",
          contents=f"<signature>\n{clean(signature)}\n<signature>",

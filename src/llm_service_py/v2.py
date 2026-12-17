@@ -10,19 +10,17 @@ SYSTEM = """You extract contact details from email signatures.
 Return only these four line: name, company, role, email with lebels.
 If any details is missing, write null. Never guess."""
 
-def extract(signature: str)-> str:
+def extract(signature: str)-> types.GenerateContentResponse:
     r = client.models.generate_content(
         model="gemini-3.5-flash-lite",
         contents=signature,
         config=types.GenerateContentConfig(system_instruction=SYSTEM)
     )
-    return r.text or ""
+    return r
 
-print(extract("""Thx & Rgds,
+res1 = (extract("""Thx & Rgds,
 Priya S. | Sr. Mgr - Procurement
 Acme Carbon Pvt Ltd, Haldia
 priya.s(at)acme-example.com"""))
 
-print("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=")
-
-print(extract("Regards, Rahul\nSent from my phone"))
+print(res1.model_dump_json(indent=2))
