@@ -107,6 +107,13 @@ OrbitPay India (formerly QuickPay)
 devika.menon [at] example [dot] co [dot] in""",
      {"name": "Devika Menon", "company": "OrbitPay India",
       "role": "Systems Analyst", "email": "devika.menon@example.co.in"}),
+    
+        ("""Regards,
+Ravi Iyer
+Accounts Department, Example Motors
+ravi.iyer@example.com""",
+     {"name": "Ravi Iyer", "company": "Example Motors",
+      "role": "null", "email": "ravi.iyer@example.com"}),
 ]
 
 def parse(text: str) -> dict:
