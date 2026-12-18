@@ -40,3 +40,5 @@ def extract(signature: str) -> str:
          config=types.GenerateContentConfig(system_instruction=SYSTEM)
      )
      return r.text or ""
+ 
+ 
