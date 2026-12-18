@@ -1,4 +1,4 @@
-from evals.extractor import extract
+from 2-evals.extractor import extract
 
 
 RUNS = 3

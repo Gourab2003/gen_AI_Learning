@@ -1,4 +1,4 @@
-from evals.extractor import client
+from 2-evals.extractor import client
 from google.genai import types
 
 
