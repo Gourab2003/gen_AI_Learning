@@ -11,9 +11,6 @@ dependencies = [
     "google-genai>=2.33.0",
 ]
 
-[project.scripts]
-llm-service-py = "llm_service_py:main"
-
-[build-system]
-requires = ["uv_build>=0.13.16,<0.14.0"]
-build-backend = "uv_build"
+# Folders start with digits (learning order), which Python can't package, so don't build one.
+[tool.uv]
+package = false

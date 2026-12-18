@@ -1,4 +1,6 @@
-from 2-evals.extractor import client
+from importlib import import_module
+
+client = import_module("2evals.extractor").client
 from google.genai import types
 
 

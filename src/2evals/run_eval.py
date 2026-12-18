@@ -1,4 +1,6 @@
-from 2-evals.extractor import extract
+from importlib import import_module
+
+extract = import_module("2evals.extractor").extract
 
 
 RUNS = 3

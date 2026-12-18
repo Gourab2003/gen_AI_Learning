@@ -568,7 +568,7 @@ wheels = [
 [[package]]
 name = "llm-service-py"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "google-genai", version = "2.33.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "google-genai", version = "3.10.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
